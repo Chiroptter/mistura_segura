@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="description" content="Consulte informações educativas sobre combinações de produtos de limpeza e cuidados para evitar misturas perigosas.">
+  <title>Mistura Segura — limpeza com informação</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="dados.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Mistura Segura, início">
+      <span class="brand-mark" aria-hidden="true">M<span>+</span></span>
+      <span class="brand-name">mistura <strong>segura</strong></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#consultar">Consultar</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#seguranca">Segurança</a>
+    </nav>
+    <a class="button button-small button-outline" href="#consultar">Ver uma combinação <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> informação para o dia a dia</p>
+        <h1 id="hero-title">Na dúvida,<br><span>não misture.</span></h1>
+        <p class="hero-lede">Produtos de limpeza foram feitos para serem usados sozinhos. Compare dois itens e veja o que a química pode explicar sobre essa combinação.</p>
+        <a class="button button-primary" href="#consultar">Consultar produtos <span aria-hidden="true">↓</span></a>
+        <p class="hero-note"><span class="note-symbol" aria-hidden="true">i</span> Conteúdo educativo baseado na planilha do projeto e em fontes de segurança.</p>
+      </div>
+      <div class="hero-art" aria-label="Produtos de limpeza usados individualmente" role="img">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-sticker sticker-top"><span aria-hidden="true">✓</span> um por vez</div>
+        <img class="hero-product hero-product-one" src="assets/laundry.jpg" alt="Frascos de produtos de limpeza separados" fetchpriority="high">
+        <img class="hero-product hero-product-two" src="assets/cleaner.jpg" alt="Frasco de limpador doméstico" fetchpriority="high">
+        <div class="hero-sticker sticker-bottom"><span aria-hidden="true">!</span> rótulo primeiro</div>
+        <span class="hero-spark spark-one" aria-hidden="true">✳</span>
+        <span class="hero-spark spark-two" aria-hidden="true">✳</span>
+      </div>
+    </section>
+
+    <div class="safety-ribbon" role="note">
+      <span class="ribbon-icon" aria-hidden="true">!</span>
+      <p><strong>Regra simples:</strong> não misture produtos de limpeza. Siga o rótulo e use um produto por vez.</p>
+      <span class="ribbon-arrow" aria-hidden="true">↘</span>
+    </div>
+
+    <section class="consult-section section-shell" id="consultar" aria-labelledby="consult-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">consulta educativa <span class="data-status" id="data-status">carregando base…</span></p>
+          <h2 id="consult-title">O que acontece<br class="mobile-break"> se combinar?</h2>
+        </div>
+        <p class="section-intro">Escolha os produtos. A análise compara as classes químicas cadastradas e mostra o que já foi registrado para esse par.</p>
+      </div>
+
+      <div class="compare-grid">
+        <article class="product-panel" aria-labelledby="product-a-heading">
+          <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div><p class="panel-kicker">primeiro produto</p><h3 id="product-a-heading">O que você vai usar?</h3></div>
+          </div>
+          <label class="field-label" for="product-a">Buscar produto</label>
+          <select id="product-a" class="product-select" aria-describedby="product-a-hint">
+            <option value="">Selecione na lista</option>
+          </select>
+          <p class="field-hint" id="product-a-hint">Digite as primeiras letras para localizar um item.</p>
+          <div id="product-a-card" class="product-card product-card-empty" aria-live="polite">
+            <div class="empty-photo"><span aria-hidden="true">＋</span></div>
+            <p>As informações do produto aparecem aqui.</p>
+          </div>
+        </article>
+
+        <div class="compare-symbol" aria-hidden="true"><span>+</span><small>comparar</small></div>
+
+        <article class="product-panel" aria-labelledby="product-b-heading">
+          <div class="panel-heading">
+            <span class="step-number">02</span>
+            <div><p class="panel-kicker">segundo produto</p><h3 id="product-b-heading">Com o que comparar?</h3></div>
+          </div>
+          <label class="field-label" for="product-b">Buscar produto</label>
+          <select id="product-b" class="product-select" aria-describedby="product-b-hint">
+            <option value="">Selecione na lista</option>
+          </select>
+          <p class="field-hint" id="product-b-hint">Digite as primeiras letras para localizar um item.</p>
+          <div id="product-b-card" class="product-card product-card-empty" aria-live="polite">
+            <div class="empty-photo"><span aria-hidden="true">＋</span></div>
+            <p>As informações do produto aparecem aqui.</p>
+          </div>
+        </article>
+      </div>
+
+      <section id="compatibility-result" class="result-panel result-empty" aria-live="polite" aria-atomic="true" aria-labelledby="result-title">
+        <div class="result-empty-icon" aria-hidden="true">↳</div>
+        <div><p class="result-kicker">resultado da consulta</p><h3 id="result-title">Selecione dois produtos para começar</h3><p>A comparação é informativa. Não faça misturas para testar o resultado.</p></div>
+      </section>
+      <p class="database-note">A base contém combinações pesquisadas pelo projeto. Se uma combinação não aparecer, isso não significa que ela seja segura.</p>
+    </section>
+
+    <section class="how-section" id="como-funciona" aria-labelledby="how-title">
+      <div class="section-shell">
+        <div class="section-heading how-heading">
+          <div><p class="eyebrow">química sem complicação</p><h2 id="how-title">Leia o resultado<br>com cuidado.</h2></div>
+          <p class="section-intro">Produtos diferentes podem ter componentes parecidos. Por isso, o site compara classes químicas e considera a combinação cadastrada na base.</p>
+        </div>
+        <div class="how-cards">
+          <article class="how-card">
+            <span class="how-index">01 / composição</span>
+            <div class="how-icon how-icon-image" aria-hidden="true"><img src="assets/person-products.jpg" alt=""></div>
+            <h3>Veja o que há no produto</h3>
+            <p>O principal ativo ajuda a entender a função do produto e seus cuidados de uso.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-index">02 / compatibilidade</span>
+            <div class="how-icon how-icon-image" aria-hidden="true"><img src="assets/cleaning-basket.jpg" alt=""></div>
+            <h3>Compare as classes químicas</h3>
+            <p>Quando há uma regra cadastrada, o site resume o tipo de reação e os riscos descritos.</p>
+          </article>
+          <article class="how-card how-card-green">
+            <span class="how-index">03 / prevenção</span>
+            <div class="how-icon how-icon-image" aria-hidden="true"><img src="assets/check-green.png" alt=""></div>
+            <h3>Use um produto por vez</h3>
+            <p>Leia o rótulo, mantenha o ambiente ventilado e guarde cada produto na embalagem original.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="emergency-section section-shell" id="seguranca" aria-labelledby="emergency-title">
+      <div class="emergency-art"><img src="assets/toxic-gas.png" alt="Símbolo de alerta para gases tóxicos"></div>
+      <div class="emergency-copy">
+        <p class="eyebrow">se algo sair do previsto</p>
+        <h2 id="emergency-title">Misturou sem querer?</h2>
+        <p>Afaste-se do local e vá para um ambiente com ar fresco. Se houver irritação, tosse ou falta de ar, procure orientação imediatamente.</p>
+        <a class="emergency-call" href="tel:08007226001"><span>Disque-Intoxicação</span><strong>0800 722 6001 <span aria-hidden="true">↗</span></strong></a>
+        <p class="emergency-small">Atendimento nacional da Anvisa. Em uma emergência grave, procure o serviço de urgência da sua região.</p>
+      </div>
+      <img class="emergency-gloves" src="assets/gloves.png" alt="" aria-hidden="true">
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top section-shell">
+      <div class="footer-brand"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">M<span>+</span></span><span class="brand-name">mistura <strong>segura</strong></span></a><p>Informação para fazer da limpeza uma tarefa mais segura.</p></div>
+      <div class="footer-links"><h2>Fontes e leitura</h2><a href="https://www.gov.br/anvisa/pt-br/assuntos/agrotoxicos/disque-intoxicacao" target="_blank" rel="noopener">Anvisa · Disque-Intoxicação <span aria-hidden="true">↗</span></a><a href="https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html" target="_blank" rel="noopener">CDC · Segurança com alvejantes <span aria-hidden="true">↗</span></a><a href="https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=927&toxid=192" target="_blank" rel="noopener">ATSDR · Hipoclorito de sódio <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="footer-bottom section-shell"><span>Projeto educativo · Química no cotidiano</span><span>Consulte sempre o rótulo e a FDS do fabricante.</span></div>
+  </footer>
+</body>
+</html>
