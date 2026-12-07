@@ -68,10 +68,10 @@
   function productRiskIcons(product) {
     const icons = [];
     if (product.inhalationRisk && !/^não/i.test(product.inhalationRisk.trim())) {
-      icons.push('<span class="product-risk-chip"><img src="assets/lungs-green.jpg" alt="">Inalação</span>');
+      icons.push('<span class="product-risk-chip"><span class="round-crop product-risk-avatar"><img src="assets/lungs-green.jpg" alt=""></span>Inalação</span>');
     }
     if (product.skinEyesRisk && !/^não/i.test(product.skinEyesRisk.trim())) {
-      icons.push('<span class="product-risk-chip"><img src="assets/eye-icon.png" alt="">Pele e olhos</span>');
+      icons.push('<span class="product-risk-chip"><span class="round-crop product-risk-avatar"><img src="assets/eye-icon.png" alt=""></span>Pele e olhos</span>');
     }
     return icons.length ? `<div class="product-risk-icons" aria-label="Vias de exposição indicadas na base">${icons.join("")}</div>` : "";
   }
@@ -80,13 +80,13 @@
     const risks = String(rule.healthRisks || "").toLocaleLowerCase("pt-BR");
     const icons = [];
     if (/(respirat|pulm|inala|tosse|falta de ar|sufoc|vias aéreas)/.test(risks)) {
-      icons.push('<img src="assets/lungs-photo.jpg" alt="Sistema respiratório pode ser afetado" loading="lazy">');
+      icons.push('<span class="round-crop health-avatar"><img src="assets/lungs-photo.jpg" alt="Sistema respiratório pode ser afetado" loading="lazy"></span>');
     }
     if (/(olho|ocular|ardência|irrita.*mucosa|lacrima)/.test(risks)) {
-      icons.push('<img src="assets/eye-icon.png" alt="Olhos podem ser afetados" loading="lazy">');
+      icons.push('<span class="round-crop health-avatar"><img src="assets/eye-icon.png" alt="Olhos podem ser afetados" loading="lazy"></span>');
     }
     if (/(tontura|náusea|nausea|dor de cabeça|sistema nervoso|neurológ)/.test(risks)) {
-      icons.push('<img src="assets/brain-health.jpg" alt="Sistema nervoso pode ser afetado" loading="lazy">');
+      icons.push('<span class="round-crop health-avatar"><img src="assets/brain-health.jpg" alt="Sistema nervoso pode ser afetado" loading="lazy"></span>');
     }
     return icons.length ? `<div class="health-icon-row" aria-label="Possíveis sistemas afetados">${icons.join("")}</div>` : "";
   }
@@ -259,7 +259,7 @@
 
     if (first.code === second.code) {
       result.className = "result-panel same-product";
-      result.innerHTML = '<div class="result-icon" aria-hidden="true"><img class="status-icon-img" src="assets/warning-yellow.jpg" alt=""></div><div><span class="severity-label">mesmo produto</span><h3 id="result-title">Selecione dois produtos diferentes</h3><p>Esta consulta compara produtos distintos. Para este item, siga as instruções do rótulo e use-o sozinho.</p></div>';
+      result.innerHTML = '<div class="result-icon" aria-hidden="true"><span class="round-crop status-avatar"><img class="status-icon-img" src="assets/warning-yellow.jpg" alt=""></span></div><div><span class="severity-label">mesmo produto</span><h3 id="result-title">Selecione dois produtos diferentes</h3><p>Esta consulta compara produtos distintos. Para este item, siga as instruções do rótulo e use-o sozinho.</p></div>';
       return;
     }
 
@@ -270,7 +270,7 @@
     if (matchingRules.length === 0) {
       result.className = "result-panel no-match";
       result.innerHTML = `
-        <div class="result-icon" aria-hidden="true"><img class="status-icon-img" src="assets/warning-yellow.jpg" alt=""></div>
+        <div class="result-icon" aria-hidden="true"><span class="round-crop status-avatar"><img class="status-icon-img" src="assets/warning-yellow.jpg" alt=""></span></div>
         <div>
           <span class="severity-label">sem regra cadastrada</span>
           <h3 id="result-title">A base do projeto não encontrou uma regra para este par.</h3>
@@ -297,7 +297,7 @@
 
     result.className = `result-panel ${className}`;
     result.innerHTML = `
-        <div class="result-icon" aria-hidden="true"><img class="status-icon-img" src="assets/warning-red.jpg" alt=""></div>
+        <div class="result-icon" aria-hidden="true"><span class="round-crop status-avatar"><img class="status-icon-img" src="assets/warning-red.jpg" alt=""></span></div>
       <div>
         <span class="severity-label">${escapeHTML(statusLabel)}</span>
         <h3 id="result-title">A combinação deve ser evitada.</h3>
